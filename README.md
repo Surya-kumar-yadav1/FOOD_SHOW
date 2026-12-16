@@ -4,7 +4,7 @@ A modern, responsive food delivery web application built with pure **HTML5(Hyper
 
 ## Features
 
-- **Menu Discovery & Filtering**
+- **Menu Discovery and Filtering**
   - Live keyword search across dish names, kitchens, descriptions, and categories
   - Category tabs: *All Dishes*, *Wood-Fired Pizza*, *Smash Burgers*, *Ramen & Noodles*, *Harvest Bowls*, and *Desserts*
   - `Veg Only` dietary toggle, `Saved` favorites filter, and sorting (*Featured*, *Top Rated*, *Fastest Delivery*, *Price: Low to High*, *Price: High to Low*)
@@ -19,7 +19,7 @@ A modern, responsive food delivery web application built with pure **HTML5(Hyper
   - Working promo codes:
     - `SHOW20` — 20% off your subtotal
     - `FREESHIP` — Free thermal delivery regardless of order total
-  - Automatic 8% tax calculation and delivery address selector (saved locations or custom street input)
+  - Automatic 8% tax calculation and delivery address selector 
 - **Live Order Tracker & Persistence**
   - Checkout submits into an interactive 4-stage order tracker (*Order Received* → *Chef Preparing & Plating* → *Courier Out for Delivery* → *Delivered Piping Hot*)
   - Cart, favorites, promo code, address, ETA, and active orders persist via `localStorage`
