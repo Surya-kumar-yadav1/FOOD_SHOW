@@ -1,0 +1,603 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>FoodShow — Chef-Crafted Food Delivery</title>
+  <meta name="description" content="Order wood-fired pizzas, gourmet burgers, steaming ramen, and fresh harvest bowls delivered hot to your door in under 30 minutes." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,700;1,9..144,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Top Announcement Bar -->
+  <div class="promo-ribbon" role="region" aria-label="Promotions">
+    <p>
+      Freshly plated &amp; delivered hot — Use code
+      <button type="button" class="promo-code-chip" id="copyPromoBtn" title="Click to copy code SHOW20">
+        <span>SHOW20</span>
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+          <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+          <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+        </svg>
+      </button>
+      for 20% off your first order &bull; Free delivery over $35
+    </p>
+  </div>
+
+  <!-- Sticky Navigation Header -->
+  <header class="site-header" id="siteHeader">
+    <div class="container header-inner">
+      <div class="header-left">
+        <a href="#" class="brand" aria-label="FoodShow Home">
+          <span class="brand-mark" aria-hidden="true">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M3 14h18"></path>
+              <path d="M5 14a7 7 0 0 1 14 0"></path>
+              <path d="M12 7V4"></path>
+              <path d="M10 4h4"></path>
+              <path d="M4 18h16"></path>
+            </svg>
+          </span>
+          <span class="brand-name">FoodShow</span>
+        </a>
+
+        <button type="button" class="address-pill" id="addressBtn" aria-haspopup="dialog">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path>
+            <circle cx="12" cy="10" r="3"></circle>
+          </svg>
+          <span class="address-text" id="currentAddressText">742 Evergreen Terrace, Apt 4B</span>
+          <span class="eta-badge">25 min</span>
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <polyline points="6 9 12 15 18 9"></polyline>
+          </svg>
+        </button>
+      </div>
+
+      <div class="header-search">
+        <svg class="search-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+          <circle cx="11" cy="11" r="8"></circle>
+          <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+        </svg>
+        <input
+          type="search"
+          id="searchInput"
+          placeholder="Search wood-fired pizza, ramen, salmon..."
+          aria-label="Search dishes and cuisines"
+        />
+      </div>
+
+      <div class="header-actions">
+        <button type="button" class="icon-pill-btn" id="trackActiveBtn" hidden aria-label="Track active order">
+          <span class="pulse-dot"></span>
+          <span>Live Order</span>
+        </button>
+
+        <button type="button" class="icon-pill-btn" id="favoritesFilterBtn" aria-pressed="false" title="Show saved favorites">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path>
+          </svg>
+          <span class="btn-label">Saved</span>
+          <span class="fav-count" id="favCount">0</span>
+        </button>
+
+        <button type="button" class="cart-btn" id="openCartBtn" aria-label="Open shopping cart">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <circle cx="9" cy="21" r="1"></circle>
+            <circle cx="20" cy="21" r="1"></circle>
+            <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"></path>
+          </svg>
+          <span class="cart-btn-text">Cart</span>
+          <span class="cart-badge" id="cartCount">0</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- Hero Section -->
+    <section class="hero-section">
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <div class="hero-eyebrow">
+            <span class="status-dot"></span>
+            <span>42 Local Chef Kitchens Open Now</span>
+          </div>
+          <h1>
+            Restaurant-grade plates,
+            <em>delivered piping hot.</em>
+          </h1>
+          <p class="hero-subtitle">
+            Skip the lukewarm delivery boxes. FoodShow pairs neighborhood artisanal kitchens with thermal-sealed couriers so every crust stays blistered and every broth stays steaming.
+          </p>
+          <div class="hero-cta-row">
+            <a href="#menu" class="btn btn-primary btn-lg">
+              Explore Tonight's Menu
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
+                <line x1="5" y1="12" x2="19" y2="12"></line>
+                <polyline points="12 5 19 12 12 19"></polyline>
+              </svg>
+            </a>
+            <button type="button" class="btn btn-ghost btn-lg" id="surpriseMeBtn">
+              Chef's Surprise Pick
+            </button>
+          </div>
+          <div class="hero-metrics">
+            <div class="metric">
+              <strong>24 min</strong>
+              <span>Avg. doorstep ETA</span>
+            </div>
+            <div class="metric-divider"></div>
+            <div class="metric">
+              <strong>4.9 ★</strong>
+              <span>18,400+ verified reviews</span>
+            </div>
+            <div class="metric-divider"></div>
+            <div class="metric">
+              <strong>$0 Fee</strong>
+              <span>On orders above $35</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="hero-visual">
+          <div class="hero-image-frame">
+            <img
+              src="assets/images/hero-feast.jpg"
+              alt="Artisanal wood-fired pizza, vibrant harvest bowls, and fresh culinary spread"
+              class="hero-img"
+            />
+            <div class="floating-card floating-card-top">
+              <span class="floating-icon">🔥</span>
+              <div>
+                <strong>Trending Now</strong>
+                <small>Truffle Burrata Margherita</small>
+              </div>
+            </div>
+            <div class="floating-card floating-card-bottom">
+              <div class="courier-avatar">FS</div>
+              <div>
+                <strong>Thermal-Sealed Dispatch</strong>
+                <small>175°F guaranteed at handoff</small>
+              </div>
+              <span class="live-tag">LIVE</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- How It Works Strip -->
+    <section class="promise-strip" aria-label="Our culinary promise">
+      <div class="container promise-grid">
+        <div class="promise-item">
+          <div class="promise-icon">🍕</div>
+          <div>
+            <h3>Made to Order</h3>
+            <p>Kitchens fire your dish the moment your order lands—never pre-batched.</p>
+          </div>
+        </div>
+        <div class="promise-item">
+          <div class="promise-icon">🛵</div>
+          <div>
+            <h3>Direct Route Couriers</h3>
+            <p>Single-stop thermal dispatch keeps crispy edges crisp and ramen steaming.</p>
+          </div>
+        </div>
+        <div class="promise-item">
+          <div class="promise-icon">✨</div>
+          <div>
+            <h3>Custom Cravings</h3>
+            <p>Dial in spice levels, swap bases, or add artisan toppings with one tap.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Menu & Filtering Section -->
+    <section class="menu-section" id="menu">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <span class="section-kicker">CURATED MENU</span>
+            <h2>Crafted fresh for tonight</h2>
+          </div>
+          <div class="menu-controls-right">
+            <label class="veg-toggle">
+              <input type="checkbox" id="vegOnlyToggle" />
+              <span class="toggle-track" aria-hidden="true"></span>
+              <span>Veg Only</span>
+            </label>
+
+            <select id="sortSelect" class="sort-select" aria-label="Sort dishes">
+              <option value="featured">Sort: Featured</option>
+              <option value="rating">Top Rated</option>
+              <option value="fastest">Fastest Delivery</option>
+              <option value="price-asc">Price: Low to High</option>
+              <option value="price-desc">Price: High to Low</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- Category Tabs -->
+        <div class="category-bar" id="categoryBar" role="tablist" aria-label="Food categories">
+          <button type="button" class="cat-pill active" data-category="all" role="tab" aria-selected="true">All Dishes</button>
+          <button type="button" class="cat-pill" data-category="pizza" role="tab" aria-selected="false">🍕 Wood-Fired Pizza</button>
+          <button type="button" class="cat-pill" data-category="burgers" role="tab" aria-selected="false">🍔 Smash Burgers</button>
+          <button type="button" class="cat-pill" data-category="ramen" role="tab" aria-selected="false">🍜 Ramen &amp; Noodles</button>
+          <button type="button" class="cat-pill" data-category="bowls" role="tab" aria-selected="false">🥗 Harvest Bowls</button>
+          <button type="button" class="cat-pill" data-category="desserts" role="tab" aria-selected="false">🍫 Desserts</button>
+        </div>
+
+        <!-- Results Status -->
+        <div class="results-meta" id="resultsMeta">
+          <span id="resultsCountText">Showing all 10 dishes</span>
+          <button type="button" class="clear-filters-btn" id="clearFiltersBtn" hidden>Reset all filters</button>
+        </div>
+
+        <!-- Dish Grid -->
+        <div class="dish-grid" id="dishGrid"></div>
+
+        <!-- Empty State -->
+        <div class="empty-state" id="emptyState" hidden>
+          <div class="empty-emoji">🍽️</div>
+          <h3>No dishes match those cravings</h3>
+          <p>Try clearing your search query or switching off dietary filters to explore the full kitchen lineup.</p>
+          <button type="button" class="btn btn-primary" id="emptyResetBtn">Show Full Menu</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Chef Spotlight Banner -->
+    <section class="spotlight-section">
+      <div class="container">
+        <div class="spotlight-card">
+          <div class="spotlight-content">
+            <span class="spotlight-badge">LATE NIGHT &amp; GROUP FEASTS</span>
+            <h2>Hosting friends? Bundle 3+ mains &amp; unlock 20% off automatically.</h2>
+            <p>Apply code <strong>SHOW20</strong> inside your cart drawer or use <strong>FREESHIP</strong> on smaller orders for complimentary thermal delivery.</p>
+            <div class="spotlight-actions">
+              <button type="button" class="btn btn-primary" id="applyPromoQuickBtn">Apply SHOW20 to Cart</button>
+              <a href="#menu" class="btn btn-outline-light">Browse Mains</a>
+            </div>
+          </div>
+          <div class="spotlight-stats">
+            <div class="stat-tile">
+              <strong>100%</strong>
+              <span>Plastic-free compostable boxes</span>
+            </div>
+            <div class="stat-tile">
+              <strong>45+</strong>
+              <span>Partner chef kitchens</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div class="footer-brand">
+        <a href="#" class="brand">
+          <span class="brand-mark" aria-hidden="true">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+              <path d="M3 14h18"></path>
+              <path d="M5 14a7 7 0 0 1 14 0"></path>
+              <path d="M12 7V4"></path>
+              <path d="M4 18h16"></path>
+            </svg>
+          </span>
+          <span class="brand-name">FoodShow</span>
+        </a>
+        <p>Chef-driven food delivery engineered around heat retention, transparent kitchens, and human couriers.</p>
+      </div>
+      <div>
+        <h4>Kitchens</h4>
+        <ul>
+          <li><a href="#menu">Wood-Fired Pizzeria</a></li>
+          <li><a href="#menu">Tokyo Broth House</a></li>
+          <li><a href="#menu">Wagyu Smash Co.</a></li>
+          <li><a href="#menu">Pacific Poke Studio</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Order Perks</h4>
+        <ul>
+          <li>Promo: <strong>SHOW20</strong> (20% off)</li>
+          <li>Promo: <strong>FREESHIP</strong> ($0 delivery)</li>
+          <li>Free delivery over $35</li>
+          <li>Live thermal tracking</li>
+        </ul>
+      </div>
+      <div>
+        <h4>Hours &amp; Support</h4>
+        <ul>
+          <li>Daily: 10:30 AM – 11:45 PM</li>
+          <li>Concierge: hello@foodshow.local</li>
+          <li>Allergy friendly kitchens</li>
+        </ul>
+      </div>
+    </div>
+    <div class="container footer-bottom">
+      <p>&copy; 2026 FoodShow Culinary Delivery. Freshly built with HTML, CSS &amp; JavaScript.</p>
+    </div>
+  </footer>
+
+  <!-- Backdrop -->
+  <div class="backdrop" id="backdrop" hidden></div>
+
+  <!-- Slide-Over Cart Drawer -->
+  <aside class="cart-drawer" id="cartDrawer" role="dialog" aria-modal="true" aria-labelledby="cartDrawerTitle" hidden>
+    <div class="drawer-header">
+      <div>
+        <h2 id="cartDrawerTitle">Your Order</h2>
+        <p class="drawer-subtitle" id="drawerDeliveryEta">Estimated arrival in 25–30 min</p>
+      </div>
+      <button type="button" class="close-btn" id="closeCartBtn" aria-label="Close cart">&times;</button>
+    </div>
+
+    <!-- Free Delivery Progress -->
+    <div class="free-delivery-bar" id="freeDeliveryBar">
+      <p id="freeDeliveryText">Add $35.00 more for <strong>free delivery</strong></p>
+      <div class="progress-track">
+        <div class="progress-fill" id="freeDeliveryFill" style="width: 0%"></div>
+      </div>
+    </div>
+
+    <div class="drawer-body" id="cartItemsContainer">
+      <!-- Cart items injected by JS -->
+    </div>
+
+    <div class="drawer-footer" id="cartFooter">
+      <form class="promo-form" id="promoForm">
+        <input type="text" id="promoInput" placeholder="Promo code (try SHOW20 or FREESHIP)" aria-label="Promo code" />
+        <button type="submit" class="btn btn-secondary">Apply</button>
+      </form>
+      <div class="promo-feedback" id="promoFeedback" aria-live="polite"></div>
+
+      <div class="summary-rows">
+        <div class="summary-row">
+          <span>Subtotal</span>
+          <span id="summarySubtotal">$0.00</span>
+        </div>
+        <div class="summary-row" id="discountRow" hidden>
+          <span>Promo Discount</span>
+          <span class="discount-val" id="summaryDiscount">-$0.00</span>
+        </div>
+        <div class="summary-row">
+          <span>Delivery Fee</span>
+          <span id="summaryDelivery">$3.99</span>
+        </div>
+        <div class="summary-row">
+          <span>Taxes &amp; Service (8%)</span>
+          <span id="summaryTax">$0.00</span>
+        </div>
+        <div class="summary-row summary-total">
+          <span>Total</span>
+          <span id="summaryTotal">$0.00</span>
+        </div>
+      </div>
+
+      <button type="button" class="btn btn-primary btn-block btn-lg" id="checkoutBtn">
+        Proceed to Checkout
+      </button>
+    </div>
+  </aside>
+
+  <!-- Dish Customization Modal -->
+  <div class="modal" id="dishModal" role="dialog" aria-modal="true" aria-labelledby="dishModalTitle" hidden>
+    <div class="modal-card modal-dish">
+      <button type="button" class="close-btn modal-close" id="closeDishModalBtn" aria-label="Close dish details">&times;</button>
+      <div class="dish-modal-hero">
+        <img id="modalDishImg" src="" alt="" />
+        <span class="modal-kitchen-pill" id="modalDishKitchen"></span>
+      </div>
+      <div class="dish-modal-body">
+        <div class="dish-modal-header">
+          <div>
+            <h2 id="dishModalTitle"></h2>
+            <p class="modal-dish-meta" id="modalDishMeta"></p>
+          </div>
+          <span class="modal-base-price" id="modalDishPrice"></span>
+        </div>
+        <p class="modal-dish-desc" id="modalDishDesc"></p>
+
+        <div class="custom-group">
+          <h4>Spice / Preparation Preference</h4>
+          <div class="choice-pills" id="spiceChoices">
+            <button type="button" class="choice-pill active" data-spice="Classic">Classic</button>
+            <button type="button" class="choice-pill" data-spice="Mild">Mild</button>
+            <button type="button" class="choice-pill" data-spice="Chef Spicy">Chef Spicy 🌶️</button>
+          </div>
+        </div>
+
+        <div class="custom-group">
+          <h4>Optional Artisan Add-Ons</h4>
+          <div class="addon-list" id="modalAddons"></div>
+        </div>
+
+        <div class="custom-group">
+          <label for="dishNotesInput"><h4>Kitchen Note</h4></label>
+          <input type="text" id="dishNotesInput" class="text-input" placeholder="e.g., extra napkins, crispy crust, sauce on the side" maxlength="120" />
+        </div>
+
+        <div class="modal-footer-actions">
+          <div class="qty-stepper modal-stepper">
+            <button type="button" id="modalQtyMinus" aria-label="Decrease quantity">−</button>
+            <span id="modalQtyValue">1</span>
+            <button type="button" id="modalQtyPlus" aria-label="Increase quantity">+</button>
+          </div>
+          <button type="button" class="btn btn-primary btn-lg flex-1" id="modalAddToCartBtn">
+            Add to Order &bull; $0.00
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Address Selector Modal -->
+  <div class="modal" id="addressModal" role="dialog" aria-modal="true" aria-labelledby="addressModalTitle" hidden>
+    <div class="modal-card modal-compact">
+      <div class="modal-top">
+        <h2 id="addressModalTitle">Delivery Address</h2>
+        <button type="button" class="close-btn" id="closeAddressModalBtn" aria-label="Close address dialog">&times;</button>
+      </div>
+      <p class="modal-sub">Choose a saved spot or enter where we should dispatch your courier.</p>
+      <div class="saved-addresses" id="savedAddressList">
+        <button type="button" class="saved-addr-item active" data-addr="742 Evergreen Terrace, Apt 4B" data-eta="25 min">
+          <strong>Home</strong>
+          <span>742 Evergreen Terrace, Apt 4B</span>
+          <em>25 min</em>
+        </button>
+        <button type="button" class="saved-addr-item" data-addr="400 Market St, Suite 1200" data-eta="18 min">
+          <strong>Studio Office</strong>
+          <span>400 Market St, Suite 1200</span>
+          <em>18 min</em>
+        </button>
+        <button type="button" class="saved-addr-item" data-addr="88 Riverside Park West" data-eta="30 min">
+          <strong>Riverside Meetup</strong>
+          <span>88 Riverside Park West</span>
+          <em>30 min</em>
+        </button>
+      </div>
+      <form id="customAddressForm" class="custom-addr-form">
+        <label for="customAddressInput">Or enter a custom street address</label>
+        <div class="addr-input-row">
+          <input type="text" id="customAddressInput" class="text-input" placeholder="123 Culinary Ave, Apt 2" required />
+          <button type="submit" class="btn btn-primary">Save</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Checkout Modal -->
+  <div class="modal" id="checkoutModal" role="dialog" aria-modal="true" aria-labelledby="checkoutModalTitle" hidden>
+    <div class="modal-card modal-compact">
+      <div class="modal-top">
+        <h2 id="checkoutModalTitle">Confirm &amp; Dispatch</h2>
+        <button type="button" class="close-btn" id="closeCheckoutModalBtn" aria-label="Close checkout">&times;</button>
+      </div>
+      <form id="checkoutForm" class="checkout-form">
+        <div class="checkout-field">
+          <label for="customerNameInput">Recipient Name</label>
+          <input type="text" id="customerNameInput" class="text-input" value="Alex Rivera" required />
+        </div>
+        <div class="checkout-field">
+          <label for="customerPhoneInput">Phone for Courier Updates</label>
+          <input type="tel" id="customerPhoneInput" class="text-input" value="(555) 234-8910" required />
+        </div>
+        <div class="checkout-field">
+          <label>Delivery Window</label>
+          <div class="radio-cards">
+            <label class="radio-card">
+              <input type="radio" name="deliveryWindow" value="express" checked />
+              <div>
+                <strong>Priority Thermal</strong>
+                <small>20–25 min direct route</small>
+              </div>
+            </label>
+            <label class="radio-card">
+              <input type="radio" name="deliveryWindow" value="standard" />
+              <div>
+                <strong>Standard</strong>
+                <small>30–40 min</small>
+              </div>
+            </label>
+          </div>
+        </div>
+        <div class="checkout-field">
+          <label>Payment Method</label>
+          <div class="radio-cards">
+            <label class="radio-card">
+              <input type="radio" name="paymentMethod" value="card" checked />
+              <div>
+                <strong>Card &bull;&bull;&bull;&bull; 4242</strong>
+                <small>Instant checkout</small>
+              </div>
+            </label>
+            <label class="radio-card">
+              <input type="radio" name="paymentMethod" value="cash" />
+              <div>
+                <strong>Pay on Arrival</strong>
+                <small>Card tap or cash</small>
+              </div>
+            </label>
+          </div>
+        </div>
+
+        <div class="checkout-total-banner">
+          <span>Delivering to <strong id="checkoutAddrPreview"></strong></span>
+          <strong id="checkoutTotalPreview">$0.00</strong>
+        </div>
+
+        <button type="submit" class="btn btn-primary btn-block btn-lg">Place Order Now</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Live Order Tracker Modal -->
+  <div class="modal" id="trackerModal" role="dialog" aria-modal="true" aria-labelledby="trackerModalTitle" hidden>
+    <div class="modal-card modal-compact">
+      <div class="modal-top">
+        <div>
+          <span class="order-id-chip" id="trackerOrderId">ORDER #FS-4821</span>
+          <h2 id="trackerModalTitle">Kitchen Firing Your Order</h2>
+        </div>
+        <button type="button" class="close-btn" id="closeTrackerModalBtn" aria-label="Close order tracker">&times;</button>
+      </div>
+
+      <div class="tracker-eta-box">
+        <div>
+          <small>Estimated Arrival</small>
+          <strong id="trackerEtaText">24 minutes</strong>
+        </div>
+        <span class="thermal-badge">176°F Thermal Seal</span>
+      </div>
+
+      <ol class="tracker-steps" id="trackerSteps">
+        <li class="tracker-step active" data-step="0">
+          <div class="step-dot">1</div>
+          <div>
+            <strong>Order Confirmed</strong>
+            <p>Sent directly to kitchen display</p>
+          </div>
+        </li>
+        <li class="tracker-step" data-step="1">
+          <div class="step-dot">2</div>
+          <div>
+            <strong>Chef Preparing &amp; Plating</strong>
+            <p>Fresh ingredients fired to order</p>
+          </div>
+        </li>
+        <li class="tracker-step" data-step="2">
+          <div class="step-dot">3</div>
+          <div>
+            <strong>Courier On the Way</strong>
+            <p>Mateo R. picked up your thermal bag</p>
+          </div>
+        </li>
+        <li class="tracker-step" data-step="3">
+          <div class="step-dot">4</div>
+          <div>
+            <strong>Delivered Hot</strong>
+            <p>Enjoy your FoodShow meal!</p>
+          </div>
+        </li>
+      </ol>
+
+      <div class="tracker-actions">
+        <button type="button" class="btn btn-secondary btn-block" id="advanceTrackerBtn">Simulate Next Stage</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification Stack -->
+  <div class="toast-container" id="toastContainer" aria-live="polite"></div>
+
+  <script src="app.js"></script>
+</body>
+</html>
