@@ -1,6 +1,6 @@
 # FoodShow — Chef-Crafted Food Delivery
 
-A modern, responsive food delivery web application built with pure **HTML5**, **CSS3**, and **vanilla JavaScript**. Browse chef-crafted menus, customize dishes with spice levels and add-ons, apply promo codes in a slide-over cart drawer, and follow orders through an interactive 4-stage delivery tracker.
+A modern, responsive food delivery web application built with pure **HTML5(HyperText Markup Language)**, **CSS3(Cascading Style Sheets)**, and **vanilla JavaScript**. Browse chef-crafted menus, customize dishes with spice levels and add-ons, apply promo codes in a slide-over cart drawer, and follow orders through an interactive 4-stage delivery tracker.
 
 ## Features
 
